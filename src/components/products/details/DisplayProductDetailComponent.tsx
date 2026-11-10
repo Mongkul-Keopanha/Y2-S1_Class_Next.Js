@@ -4,7 +4,7 @@ import { use } from "react"
 import { ProductType } from "../ProductCardComponent"
 import { ProductCardDetailComponent } from "./ProductDetailComponent";
 
-export default function ProductDetailDisplayComponent({
+export default function DisplayProductDetailComponent({
   product
 }: {
   product: Promise<ProductType>

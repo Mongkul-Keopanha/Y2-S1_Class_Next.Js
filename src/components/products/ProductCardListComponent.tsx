@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { ProductCardComponent } from "./ProductCardComponent";
 
-export default function ProductCardListComponent() {
+export default function ProductCardListComponents() {
     const [products, setProduct] = useState([]);
 
     // Create effect for side-effect (api, web, socket)

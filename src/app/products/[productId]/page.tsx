@@ -1,25 +1,27 @@
 
+import DisplayProductDetailComponent from "@/components/products/details/DisplayProductDetailComponent";
 import UseSWRProductDetailComponent from "@/components/products/details/UseSWRDisplayProductDetailComponent";
 
-// const getSingleProduct = (proId: number) => 
-//   fetch(`${process.env.DUMMY_BASE_URL}/products/${proId}`)
-//   .then(data => data.json())
-//   .then(product => product)
-//   .catch(error => error)
+const getSingleProduct = (proId: number) => 
+  fetch(`${process.env.DUMMY_BASE_URL}/products/${proId}`)
+  .then(data => data.json())
+  .then(product => product)
+  .catch(error => error)
 
 export default async function ProductDetailPage({
   params
 }:{
-   params: Promise<{productId: number}>
+   params: Promise<{id: number}>
 }) {
-  const {productId} = await params;
+  const {id} = await params;
+  console.log(`ProductId = `, id)
 
-  // const singleProduct = getSingleProduct(productId);
-  // console.log(`==> single product: `, singleProduct);
+  const singleProduct = getSingleProduct(id);
+  console.log(`==> single product: `, singleProduct);
 
   return (
-    // <ProductDetailDisplayComponent product={singleProduct}/>
+    <DisplayProductDetailComponent product={singleProduct}/>
 
-    <UseSWRProductDetailComponent proId={productId}/>
+    // <UseSWRProductDetailComponent proId={id}/>
   )
 }
