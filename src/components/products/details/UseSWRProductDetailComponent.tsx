@@ -10,21 +10,22 @@ type ProductIdType = {
   proId: number
 }
 
-export default function ProductDetailUseSWRComponent({proId}:ProductIdType) {
+export default function UseSWRProductDetailComponent({proId}:ProductIdType) {
+
   console.log(`===> ProductId in detail: `, proId)
  
   const { data, error, isLoading } = 
   useSWR(`/api/products/${proId}`, fetcher)
 
-  if (error) return <div style={{color:'grey', textAlign:'center', fontSize:'2.5em', fontWeight:'bold', fontFamily:'Consolas', marginBottom:'30%'}}>failed to load</div>
-  if (isLoading) return <div style={{color:'grey', textAlign:'center', fontSize:'2.5em', fontWeight:'bold', fontFamily:'Consolas', marginBottom:'30%'}}>loading...</div>
+  if (error) return <div>failed to load</div>
+  if (isLoading) return <div>loading...</div>
 
   return (
     <ProductCardDetailComponent
+      num={1}
       images={data.images}
       title={data.title}
       description={data.description}
       price={data.price} />
   )
 }
-

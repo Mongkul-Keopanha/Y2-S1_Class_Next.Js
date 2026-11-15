@@ -1,10 +1,8 @@
-import UseSWRProductDetailComponent from "@/components/products/details/UseSWRDisplayProductDetailComponent";
-
+import UseSWRProductDetailComponent from "@/components/products/details/UseSWRProductDetailComponent";
 import {
   Dialog,
   DialogContent,
 } from "@/components/ui/dialog"
-
 
 export default async function ModalProduct({
   params
@@ -14,7 +12,6 @@ export default async function ModalProduct({
   const {id} = await params;
 
   return (
-  
      <Dialog
      open
      >

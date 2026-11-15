@@ -13,13 +13,12 @@ import {
 import Image from "next/image";
 import { ProductType } from "../ProductCardComponent";
 
-
-const ProductCardDetailComponent = ({images,title, description, price}:ProductType) => {
+const ProductCardDetailComponent = ({images,title, description, price,num}:ProductType) => {
   const PLACEHOLDER = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSHQ2QS9U-YKh9fPiHsVWMcXMFKbZXlPQ_BpGCWYDTbjkaaakSgu-PZIJU&s=10"
   const imageSrc = images && images.length > 0 && images[0] ? images[0] : PLACEHOLDER;
 
   return (
-      <Card className="container grid grid-cols-1 gap-8 p-4 lg:grid-cols-2 mx-auto">
+      <Card className={`container grid grid-cols-1 gap-8 p-4 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-${num} mx-auto`}>
         {/* images */}
         <CardHeader className="relative block p-0">
           <AspectRatio ratio={1.268115942} className="overflow-hidden">

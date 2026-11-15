@@ -1,3 +1,4 @@
+import ProductCardListComponents from '@/components/products/ProductCardListComponent';
 import ProductCardComponent from '@/components/products/UseHookProductCardListComponent';
 import { Suspense } from 'react';
 // import ProductCardListComponent from '@/components/products/ProductCardListComponent';
@@ -14,7 +15,8 @@ export default function productPage() {
   return (
     // <ProductCardListComponent />
     <Suspense fallback={<div style={{color:'grey', textAlign:'center', fontSize:'2.5em', fontWeight:'bold', fontFamily:'Consolas', marginBottom:'30%'}}>Thinking...</div>}>
-      <ProductCardComponent product={productList} />
+      <ProductCardListComponents />
+      {/* <ProductCardComponent product={productList} /> */}
     </Suspense>
   );
 }

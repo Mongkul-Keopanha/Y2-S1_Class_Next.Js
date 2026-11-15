@@ -2,17 +2,27 @@
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req:NextRequest,{
-  params
+  params, searchParams
 }:{
-  params: Promise<{id:number | string}>
+  params: Promise<{id:number | string}>,
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }){
 
   const {id} = await params;
-  console.log(`===> ProId: `, id)
+  console.log(`=> ProId: `, id);
+  const { category = "" } = await searchParams;
 
-  const response = await fetch(`${process.env.DUMMY_BASE_URL}/products/${id}`);
-  const product = await response.json();
-  console.log(`===> Product: `, product);
-  
-  return NextResponse.json(product);
+  if(!category) {
+    const res = await fetch(`${process.env.DUMMY_BASE_URL}/products/${id}`);
+    const product = await res.json();
+    console.log("=> Products:", product);
+
+    return NextResponse.json(product);
+  } else {
+    const res = await fetch(`${process.env.DUMMY_BASE_URL}/products/category/${category}`);
+    const product = await res.json();
+    console.log("=> Product category: ", product);
+
+    return NextResponse.json(product);
+  }
 }

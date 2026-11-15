@@ -11,6 +11,7 @@ import {
 import Image from "next/image";
 
 export interface ProductType {
+  num?:number,
   id?: number,
   title: string;
   images: string[];
