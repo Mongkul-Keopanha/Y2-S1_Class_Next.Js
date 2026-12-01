@@ -12,7 +12,7 @@ export default async function RecommandationCategories({category}: CategoryType)
     const [products, setProduct] = useState<ProductType[]>([]);
     useEffect(()=> {
         async function fetchRecommandationCategory() {
-            const res = await fetch(`/api/products/category/${category}`)
+            const res = await fetch(`${process.env.NEXT_PUBLIC_DUMMY_}/products/category/${category}`)
             const products = await res.json();
             setProduct(products);
         }

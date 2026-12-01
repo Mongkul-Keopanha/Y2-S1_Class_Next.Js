@@ -1,10 +1,8 @@
-
 "use client"
 
 import { useEffect, useState } from "react";
 import { ProductCardComponent } from "./ProductCardComponent";
 import Link from "next/link";
-
 
 export default function ProductCardListComponents() {
   // create state 
@@ -18,6 +16,7 @@ export default function ProductCardListComponents() {
       const data = await respones.json(); //convert from json to js object
       setProducts(data.products);
     }
+    
     fetchData(); //calling fetchData function
   },[])
 
